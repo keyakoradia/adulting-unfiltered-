@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adulting Unfiltered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a loud, warm, slightly sarcastic Indian-English big sibling explaining how to move out
+   IDEA: a colour-blocked pop zine you scroll through, chapter by chapter
+   PICTURE: geometric only: bleeding circles, rounded panels, checker tiles, starburst stickers, animated charts
+   COLOUR and TYPE: hot pink, sunshine yellow, sky cyan, mint, lime, periwinkle, tangerine on ink; Unbounded,sans-serif + DM Sans
+   LAYOUT: full-bleed colour bands, sticky section nav, one sticky scrollytelling chart stage for the numbers */
+:root{color-scheme:light dark;
+--pink:#FF5C9E;--hot:#F0247A;--yel:#FFE04A;--cyan:#38C6F4;--mint:#2FCB84;--lime:#D5F05A;--peri:#9594F5;--tang:#FF8A2A;--k:#17121F;--cream:#FFF8EC;
+--paper:light-dark(#FFF8EC,#17121F);--ink:light-dark(#17121F,#FFF8EC);--line:light-dark(#17121F,#FFF8EC);--soft:light-dark(#fff,#241d30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.d{font-family:Unbounded,"Arial Black",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5.4vw,64px);font-weight:900;letter-spacing:-.02em}
+h3{font-size:clamp(19px,2vw,24px);font-weight:800}
+p{margin:0 0 1em}a{color:inherit}
+.band{position:relative;padding:clamp(56px,8vw,120px) max(5vw,18px);overflow:clip}
+.c{color:var(--k)}
+.wrap{max-width:1240px;margin:0 auto;position:relative;z-index:2}
+.y{background:var(--yel)}.p{background:var(--pink)}.cy{background:var(--cyan)}.m{background:var(--mint)}.l{background:var(--lime)}.pe{background:var(--peri)}.t{background:var(--tang)}.n{background:var(--paper);color:var(--ink)}.dk{background:var(--k);color:var(--cream)}
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:var(--k);color:var(--cream)}
+.top .row{display:flex;align-items:center;gap:14px;padding:10px max(3vw,14px)}
+.logo{font:900 15px Unbounded,sans-serif;white-space:nowrap;text-decoration:none}
+.logo b{background:var(--yel);color:var(--k);padding:2px 8px;border-radius:99px;margin-left:4px}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-size:13px;font-weight:700;padding:8px 12px;border-radius:99px;border:1.5px solid #ffffff33;white-space:nowrap;min-height:36px;display:flex;align-items:center;transition:.25s}
+.nav a.on{background:var(--yel);color:var(--k);border-color:var(--yel)}
+.prog{height:5px;background:linear-gradient(90deg,var(--pink),var(--yel),var(--cyan),var(--mint));transform-origin:0 50%;transform:scaleX(0)}
+/* shapes */
+.sh{position:absolute;border-radius:50%;z-index:1;pointer-events:none}
+.burst{position:absolute;z-index:3;display:grid;place-items:center;width:var(--s,120px);aspect-ratio:1;animation:spin 18s linear infinite}
+.burst svg{position:absolute;inset:0;width:100%;height:100%}
+.burst span{position:relative;font:900 clamp(12px,1.3vw,15px)/1.05 Unbounded,sans-serif;text-align:center;color:var(--k);animation:spin 18s linear infinite reverse;padding:10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tag{display:inline-flex;align-items:center;gap:8px;font:800 14px Unbounded,sans-serif;background:var(--k);color:var(--cream);padding:8px 16px;border-radius:99px;margin-bottom:18px}
+.tag i{font-style:normal;background:var(--yel);color:var(--k);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px}
+.lede{font-size:clamp(18px,1.6vw,21px);max-width:62ch;margin-top:18px;font-weight:500}
+.src{font-size:13px;opacity:.85}
+.pill{display:inline-block;font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--k);color:var(--cream)}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1.2)}
+.rv.in{opacity:1;transform:none}
+.pop{opacity:0;transform:scale(.4) rotate(-12deg);transition:.7s cubic-bezier(.3,1.6,.5,1)}
+.pop.in{opacity:1;transform:none}
+/* hero */
+.hero{min-height:calc(100vh - 60px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--yel);color:var(--k);position:relative;overflow:clip}
+.hero .txt{padding:clamp(40px,6vw,90px) max(5vw,18px);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(42px,6.2vw,96px);font-weight:900;letter-spacing:-.03em;line-height:.95}
+.hero h1 .w1,.hero h1 .w2{display:inline-block;white-space:nowrap}
+.hero h1 span span{display:inline-block;color:var(--hot);opacity:0;transform:translateY(60px) rotate(8deg);animation:up .9s cubic-bezier(.2,1.4,.4,1) forwards}
+.hero h1 .w2 span{color:var(--k)}
+@keyframes up{to{opacity:1;transform:none}}
+.hero .sub{font:700 clamp(17px,1.8vw,22px)/1.35 "DM Sans";margin-top:22px;max-width:30ch}
+.checker{display:grid;grid-template-columns:repeat(3,1fr);background:var(--pink)}
+.checker{height:100%;grid-template-rows:repeat(3,1fr)}.checker div{display:grid;place-items:center;min-height:110px;container-type:size}
+.checker b{width:min(62cqw,62cqh)!important;height:auto;aspect-ratio:1}
+.checker div:nth-child(odd){background:var(--yel)}.checker div:nth-child(even){background:var(--hot)}
+.checker b{width:62%;aspect-ratio:1;border-radius:50%;animation:pulse 3.2s ease-in-out infinite}
+.checker div:nth-child(odd) b{background:var(--hot)}.checker div:nth-child(even) b{background:var(--yel)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(.55)}}
+.marq{background:var(--k);color:var(--cream);overflow:hidden;white-space:nowrap;padding:16px 0;font:800 clamp(16px,2vw,22px) Unbounded,sans-serif}
+.marq div{display:inline-block;animation:mq 38s linear infinite}
+.marq span{margin:0 18px}.marq em{font-style:normal;color:var(--yel);margin:0 6px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* generic cards */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--soft);color:var(--ink);border:2.5px solid var(--line);border-radius:28px;padding:24px;box-shadow:6px 6px 0 var(--line)}
+.c .card{background:#fff;color:var(--k);border-color:var(--k);box-shadow:6px 6px 0 var(--k)}
+.card h3{margin-bottom:10px}
+.card .note{font-size:14px;border-top:2px dashed currentColor;padding-top:10px;margin-top:12px;opacity:.85}
+.cc{border-radius:28px;padding:24px;color:var(--k);border:2.5px solid var(--k)}
+/* scrolly */
+.scrolly{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);margin-top:40px}
+.stage{position:sticky;top:110px;height:calc(100vh - 150px);min-height:420px;background:#fff;border:3px solid var(--k);border-radius:36px;box-shadow:10px 10px 0 var(--k);overflow:hidden}
+.panel{position:absolute;inset:0;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;justify-content:center;opacity:0;transform:scale(.94);transition:.5s;pointer-events:none}
+.panel.on{opacity:1;transform:none}
+.panel .big{font:900 clamp(40px,6vw,80px)/1 Unbounded,sans-serif;letter-spacing:-.03em}
+.panel .cap{font-weight:700;margin-top:10px}
+.steps .step{min-height:78vh;display:flex;align-items:center}
+.steps .step>div{background:#fff;border:2.5px solid var(--k);border-radius:24px;padding:24px;box-shadow:6px 6px 0 var(--k);transition:.4s;opacity:.45}
+.steps .step.on>div{opacity:1;transform:translateX(-6px)}
+.steps h3{margin-bottom:8px}
+.cnts{display:grid;gap:16px}
+.cnt-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--k);padding-bottom:10px}
+.cnt-row .big{font-size:clamp(34px,4.6vw,60px);color:var(--hot)}
+.bars{display:grid;gap:18px;width:100%}
+.brow .lab{display:flex;justify-content:space-between;font-weight:700;gap:10px}
+.bar{height:46px;background:#f1ecf4;border-radius:99px;overflow:hidden;border:2.5px solid var(--k)}
+.bar i{display:block;height:100%;width:0;border-radius:99px;transition:width 1.4s cubic-bezier(.2,.9,.2,1)}
+.on .bar i,.in .bar i{width:var(--w)}
+.ringw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.ring{width:clamp(150px,20vw,240px);aspect-ratio:1;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;font:900 clamp(28px,3.4vw,44px) Unbounded,sans-serif}
+.arc{transition:stroke-dashoffset 1.6s cubic-bezier(.2,.9,.2,1)}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:14px 0}
+.months b{aspect-ratio:1;border-radius:50%;border:2.5px solid var(--k);display:grid;place-items:center;font-size:13px;font-weight:700;background:#fff;transition:.5s;transform:scale(.6)}
+.on .months b{transform:none}
+.on .months b.hi{background:var(--pink)}
+.beam{position:relative;height:200px;margin-top:10px}
+.beam .pl{position:absolute;left:8%;right:8%;top:70px;height:14px;background:var(--k);border-radius:99px;transition:transform 1.4s cubic-bezier(.3,1.5,.5,1);transform-origin:50% 50%}
+.on .beam .pl{transform:rotate(-9deg)}
+.beam .pan{position:absolute;bottom:100%;padding:10px 14px;border-radius:18px;border:2.5px solid var(--k);font-weight:700;font-size:14px;text-align:center;margin-bottom:4px;white-space:nowrap}
+.beam .tri{position:absolute;left:50%;top:84px;transform:translateX(-50%);width:0;height:0;border-left:34px solid transparent;border-right:34px solid transparent;border-bottom:60px solid var(--hot)}
+/* orbit */
+.orbit{position:relative;width:min(560px,100%);aspect-ratio:1;margin:30px auto 0}
+.orbit .core{position:absolute;inset:32%;border-radius:50%;background:var(--yel);border:3px solid var(--k);display:grid;place-items:center;text-align:center;font:900 clamp(15px,2vw,22px)/1.1 Unbounded,sans-serif;color:var(--k);padding:10px}
+.orbit .ringc{position:absolute;inset:0;animation:spin 60s linear infinite}
+.orbit .chip{position:absolute;left:50%;top:50%;width:0;height:0}
+.orbit .chip span{position:absolute;transform:translate(-50%,-50%)}.orbit .chip em{display:block;font-style:normal;background:#fff;color:var(--k);border:2.5px solid var(--k);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px;white-space:nowrap;animation:spin 60s linear infinite reverse}
+.n .tag,.n .pill{background:var(--ink);color:var(--paper)}.n .cc .pill{background:var(--k);color:var(--cream)}
+/* tables */
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:16px;background:#fff;color:var(--k);border:2.5px solid var(--k);border-radius:24px;overflow:hidden}
+th,td{text-align:left;padding:14px 16px;vertical-align:top;border-bottom:1.5px solid #17121f30}
+th{background:var(--k);color:var(--cream);font-family:Unbounded,sans-serif;font-size:13px;font-weight:800}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .3s}tbody tr:hover{background:#fff6c8}
+.dots{display:inline-flex;gap:5px;vertical-align:middle}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--k);transform:scale(0);transition:.4s cubic-bezier(.3,1.7,.5,1)}
+.in .dots i{transform:none}.dots i.f{background:var(--hot)}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:2.5px solid currentColor;border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;counter-reset:f}
+.flow span{background:#fff;color:var(--k);border:2.5px solid var(--k);border-radius:16px;padding:10px 14px;font-weight:700;font-size:14px;position:relative}
+.flow span::before{counter-increment:f;content:counter(f);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--k);color:var(--cream);font-size:11px;margin-right:8px}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:0;position:relative;margin-top:24px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:22px;height:4px;background:var(--k);transform:scaleX(0);transform-origin:0;transition:transform 1.6s}
+.tl.in::before{transform:none}
+.tl div{text-align:center;padding:0 6px;font-weight:700;font-size:14px}
+.tl b{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 10px;border-radius:50%;background:var(--yel);border:3px solid var(--k);position:relative;font-family:Unbounded,sans-serif}
+/* gap visual */
+.gapviz{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;margin:40px 0;gap:0}
+.gapviz .a,.gapviz .b{border-radius:36px;padding:28px;border:3px solid var(--k);color:var(--k);font:800 clamp(16px,2vw,22px)/1.2 Unbounded,sans-serif;display:flex;align-items:center;min-height:180px;transition:transform .1s linear}
+.gapviz .a{background:var(--cyan)}.gapviz .b{background:var(--pink);text-align:right;justify-content:flex-end}
+.gapviz .mid{display:grid;place-items:center;padding:0 10px;font:900 clamp(16px,2.4vw,28px) Unbounded,sans-serif;writing-mode:vertical-rl;transform:rotate(180deg)}
+/* problem */
+.pin{height:230vh;position:relative}
+.pin .stick{position:sticky;top:100px;min-height:calc(100vh - 120px);display:flex;flex-direction:column;justify-content:center}
+.words{font:800 clamp(22px,3.3vw,44px)/1.25 Unbounded,sans-serif;letter-spacing:-.01em}
+.words span{opacity:.18;transition:opacity .3s,color .3s}
+.words span.lit{opacity:1}
+.words span.key.lit{color:var(--yel)}
+/* age meter */
+.age{position:relative;height:90px;margin:30px 0 10px}
+.age .trk{position:absolute;left:0;right:0;top:30px;height:28px;border-radius:99px;background:#ffffff80;border:3px solid var(--k)}
+.age .fill{position:absolute;top:30px;height:28px;border-radius:99px;background:var(--yel);border:3px solid var(--k);left:calc(3/15*100%);width:0;transition:width 1.6s cubic-bezier(.2,.9,.2,1)}
+.age.in .fill{width:calc(7/15*100%)}
+.age .tk{position:absolute;top:66px;font-weight:700;font-size:14px;transform:translateX(-50%)}
+/* chapters scroller */
+.chs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 24px;scrollbar-width:thin}
+.ch{flex:0 0 min(330px,82%);scroll-snap-align:start;border-radius:32px;border:3px solid var(--k);padding:26px;color:var(--k);min-height:340px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ch .no{font:900 64px/1 Unbounded,sans-serif;opacity:.95}
+.ch h3{font-size:24px;margin:10px 0}
+.ch::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;right:-60px;bottom:-60px;background:#ffffff66}
+.ctl{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+.ctl button,.btn{font:800 15px Unbounded,sans-serif;min-width:48px;min-height:48px;border-radius:99px;border:2.5px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;padding:0 18px}
+.ctl button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+/* tone */
+.dial{margin:14px 0}
+.dial .lab{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.dial .bar{height:30px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:2.5px solid var(--k);border-radius:24px;overflow:hidden;background:#fff;color:var(--k)}
+.vs>div{padding:18px 20px;border-bottom:1.5px solid #17121f30}
+.vs .no{background:#f3eef5;text-decoration:line-through;text-decoration-color:var(--hot);text-decoration-thickness:2px;opacity:.75}
+.vs .ok{font-weight:700}
+.vs .hd{font:800 13px Unbounded,sans-serif;background:var(--k);color:var(--cream);text-decoration:none;opacity:1}
+/* specs */
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.sw div{border-radius:24px;border:2.5px solid var(--k);height:170px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--k);font-weight:700;transform:translateY(30px);opacity:0;transition:.6s cubic-bezier(.3,1.5,.5,1)}
+.sw.in div{transform:none;opacity:1}
+.a5{position:relative;width:min(300px,70%);aspect-ratio:148/210;margin:20px auto 40px}
+.a5 .pg{position:absolute;inset:0;border:3px solid var(--k);border-radius:10px;background:var(--yel);transition:transform 1s cubic-bezier(.3,1.3,.5,1)}
+.a5 .pg:nth-child(2){background:var(--cyan)}.a5 .pg:nth-child(3){background:var(--pink);display:grid;place-items:center;text-align:center;font:900 22px/1.05 Unbounded,sans-serif;color:var(--k);padding:16px}
+.a5.in .pg:nth-child(1){transform:translate(26px,18px) rotate(7deg)}
+.a5.in .pg:nth-child(2){transform:translate(13px,9px) rotate(3.5deg)}
+.dimw{position:absolute;left:0;right:0;top:-30px;text-align:center;font-weight:700;font-size:14px;border-bottom:2px solid currentColor;padding-bottom:2px}
+.dimh{position:absolute;top:0;bottom:0;left:-46px;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-weight:700;font-size:14px;border-left:2px solid currentColor;padding-left:2px}
+.bib{counter-reset:b;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.bib li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:16px;border:2.5px solid var(--line);border-radius:22px;background:var(--soft)}
+.bib li::before{counter-increment:b;content:counter(b);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--yel);color:var(--k);font:800 15px Unbounded,sans-serif;border:2.5px solid var(--k)}
+.bib a{overflow-wrap:anywhere;font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start}
+.mt{margin-top:40px}.mt2{margin-top:70px}
+ul.tick{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.tick li{padding-left:34px;position:relative}
+ul.tick li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--hot);border:2.5px solid var(--k)}
+footer{background:var(--k);color:var(--cream);padding:70px max(5vw,18px);text-align:center}
+footer .d{font-size:clamp(30px,6vw,72px);font-weight:900;color:var(--yel)}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr}.hb{left:auto!important;right:12px;top:-60px;bottom:auto!important}.checker{height:min(90vw,520px)}
+ .scrolly{grid-template-columns:1fr}
+ .stage{top:118px;height:46vh;min-height:340px;z-index:5}
+ .steps .step{min-height:65vh;align-items:flex-end}
+ .gapviz{grid-template-columns:1fr}.gapviz .mid{writing-mode:horizontal-tb;transform:none;padding:12px}
+ .gapviz .b{text-align:left;justify-content:flex-start}
+ .orbit{aspect-ratio:auto}.orbit .ringc,.orbit .chip em{animation:none}.orbit .core{position:relative;inset:auto;width:180px;aspect-ratio:1;margin:0 auto 18px}
+ .orbit .ringc{position:static;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.orbit .chip{position:static;width:auto;height:auto}.orbit .chip span{position:static;transform:none;display:inline-block}
+ .vs{grid-template-columns:1fr}.vs .hd:nth-child(2){display:none}
+}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}.burst{--s:90px!important}.ringw{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.pop{opacity:1;transform:none}.hero h1 span{opacity:1;transform:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="bs" viewBox="0 0 100 100"><polygon id="bpoly" points=""/></symbol></defs></svg>
+
+<header class="top">
+ <div class="row"><a class="logo" href="#hero">Adulting<b>Unfiltered</b></a><nav class="nav" id="nav" aria-label="Sections"></nav></div>
+ <div class="prog" id="prog"></div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+ <div class="txt">
+  <span class="pill" style="align-self:flex-start;margin-bottom:22px">A guide for moving out, first time</span>
+  <h1><span class="w1" id="h1a">Adulting</span><br><span class="w2" id="h1b">Unfiltered</span></h1>
+  <p class="sub">A slightly sarcastic guide to becoming a functioning adult. Rent, roommates, receipts, all of it. Kindly scroll.</p>
+  <p style="font-weight:500;max-width:44ch;margin-top:8px">The full research and design story, start to finish, in 15 parts. Every number has a source; nothing is made up for drama.</p>
+ </div>
+ <div style="position:relative">
+  <div class="checker" aria-hidden="true">
+   <div><b style="animation-delay:0s"></b></div><div><b style="animation-delay:.2s"></b></div><div><b style="animation-delay:.4s"></b></div>
+   <div><b style="animation-delay:.6s"></b></div><div><b style="animation-delay:.8s"></b></div><div><b style="animation-delay:1s"></b></div>
+   <div><b style="animation-delay:1.2s"></b></div><div><b style="animation-delay:1.4s"></b></div><div><b style="animation-delay:1.6s"></b></div>
+  </div>
+  <div class="burst hb" style="--s:150px;left:-50px;bottom:30px"><svg><use href="#bs" fill="#D5F05A" stroke="#17121F" stroke-width="2"/></svg><span>No filter, only facts</span></div>
+ </div>
+</section>
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<!-- 1 QUANT -->
+<section class="band y c" id="quant">
+ <div class="sh" data-par=".25" style="width:420px;height:420px;background:var(--pink);right:-160px;top:-120px"></div>
+ <div class="sh" data-par="-.15" style="width:220px;height:220px;background:var(--cyan);left:-90px;bottom:10%"></div>
+ <div class="wrap">
+  <div class="tag rv"><i>1</i>Section</div>
+  <h2 class="rv">Quantitative research</h2>
+  <p class="lede rv">The numbers, no timepass. National data tells us the context: young India is already paying digitally, money knowledge and money behaviour don't always match, and rental rules exist but differ by state. Scroll, and the charts will do the needful.</p>
+  <div class="scrolly">
+   <div class="stage" id="stage">
+    <div class="panel" data-p="0">
+     <p class="pill" style="align-self:flex-start">MoSPI telecom survey, Jan–Mar 2025</p>
+     <div class="cnts" style="margin-top:20px">
+      <div class="cnt-row"><span class="big cnt" data-to="142065">0</span><b>people surveyed</b></div>
+      <div class="cnt-row"><span class="big cnt" data-to="34950">0</span><b>households</b></div>
+      <div class="cnt-row"><span class="big cnt" data-to="4382">0</span><b>first-stage units</b></div>
+     </div>
+     <p class="cap src">Source [8]. Big sample, national picture. Not a picture of your city only.</p>
+    </div>
+    <div class="panel" data-p="1">
+     <p class="d" style="font-size:22px;margin-bottom:22px">Can do online banking on phone or computer, ages 15–29</p>
+     <div class="bars">
+      <div class="brow"><div class="lab"><span>All India</span><span><span class="cnt" data-to="68.7" data-dec="1">0</span>%</span></div><div class="bar"><i style="--w:68.7%;background:var(--hot)"></i></div></div>
+      <div class="brow"><div class="lab"><span>Urban</span><span><span class="cnt" data-to="79.7" data-dec="1">0</span>%</span></div><div class="bar"><i style="--w:79.7%;background:var(--cyan)"></i></div></div>
+     </div>
+     <p class="cap src">Source [8]. Self-reported ability, not payment-safety knowledge.</p>
+    </div>
+    <div class="panel" data-p="2">
+     <div class="ringw">
+      <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#f1ecf4" stroke-width="18"/><circle class="arc" cx="60" cy="60" r="50" fill="none" stroke="#F0247A" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" data-v="99.5"/></svg><div class="v"><span class="cnt" data-to="99.5" data-dec="1">0</span>%</div></div>
+      <div><p class="d" style="font-size:20px">of 15–29s who can bank online say they can use UPI</p><p class="cap">Basically everyone. Which is exactly why the PIN talk matters.</p><p class="src">Source [8]</p></div>
+     </div>
+    </div>
+    <div class="panel" data-p="3">
+     <p class="d" style="font-size:20px;margin-bottom:8px">RBI field survey: financial literacy score</p>
+     <div style="position:relative;width:min(100%,380px);margin:0 auto">
+      <svg viewBox="0 0 220 120" style="width:100%;display:block"><path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="#f1ecf4" stroke-width="22" stroke-linecap="round"/><path class="arc" d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="#2FCB84" stroke-width="22" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" data-v="65.3"/></svg>
+      <div style="position:absolute;left:0;right:0;bottom:0;text-align:center"><span class="big"><span class="cnt" data-to="12.4" data-dec="1">0</span></span><b style="font-size:22px"> / 19</b></div>
+     </div>
+     <p class="cap">584 voluntary respondents, skewed male, many salaried. Knowing a term and managing a real decision are different things.</p>
+     <p class="src">Source [11]. Not a score for student renters.</p>
+    </div>
+    <div class="panel" data-p="4">
+     <p class="d" style="font-size:20px;margin-bottom:18px">How big were the student-housing studies?</p>
+     <div class="bars">
+      <div class="brow"><div class="lab"><span>Prayagraj survey responses</span><span>721</span></div><div class="bar"><i style="--w:100%;background:var(--hot)"></i></div></div>
+      <div class="brow"><div class="lab"><span>Midnapore postgraduates</span><span>394</span></div><div class="bar"><i style="--w:54.6%;background:var(--cyan)"></i></div></div>
+      <div class="brow"><div class="lab"><span>Dehradun interviews</span><span>20</span></div><div class="bar"><i style="--w:2.8%;background:var(--mint)"></i></div></div>
+      <div class="brow"><div class="lab"><span>Prayagraj interviews</span><span>12</span></div><div class="bar"><i style="--w:1.7%;background:var(--tang)"></i></div></div>
+     </div>
+     <p class="cap src">Sources [2, 3, 4]. Different cities, different methods. Use them to frame questions, not as one India-wide fact.</p>
+    </div>
+    <div class="panel" data-p="5">
+     <p class="d" style="font-size:20px">Model Tenancy Act 2021: deposit cap for homes</p>
+     <div class="months" id="months"></div>
+     <p class="big" style="font-size:clamp(30px,4vw,48px)">2 months' rent</p>
+     <p class="cap">A model framework for states to adopt or adapt. Not one automatic rule all over India, so kindly check your state before quoting it to anyone.</p>
+     <p class="src">Sources [6, 7]</p>
+    </div>
+    <div class="panel" data-p="6">
+     <p class="d" style="font-size:20px">What 394 postgrads weighted more when choosing a rental</p>
+     <div class="beam"><div class="pl"><div class="pan" style="left:0;background:var(--yel)">Privacy + facilities</div><div class="pan" style="right:0;background:#fff">Affordability</div></div><div class="tri"></div></div>
+     <p class="cap">Cheapest is not always the winner. Students trade rent for privacy and a usable room, within budget.</p>
+     <p class="src">Source [3]. Stated choices in one district city.</p>
+    </div>
+   </div>
+   <div class="steps">
+    <div class="step" data-s="0"><div><h3>Start with the big sample</h3><p>The Comprehensive Modular Survey: Telecom 2025 is a properly huge national survey. It gives the digital-skills context for our 18–25 crowd.</p></div></div>
+    <div class="step" data-s="1"><div><h3>Most young people can bank online</h3><p>68.7% of 15–29-year-olds said they can do online banking; in cities it's 79.7%. So the Money chapter can skip "what is a phone" and go straight to "how to not get scammed".</p></div></div>
+    <div class="step" data-s="2"><div><h3>UPI is basically default setting</h3><p>99.5% of those who can bank online say they can use UPI. Being able to pay, though, is not the same as knowing a QR scan plus PIN sends money out.</p></div></div>
+    <div class="step" data-s="3"><div><h3>Knowing ≠ doing</h3><p>The RBI survey scored 12.4 out of 19 overall, and found knowledge, behaviour and attitude don't always line up. Hence: practical examples, not just definitions.</p></div></div>
+    <div class="step" data-s="4"><div><h3>Housing research exists, but it's scattered</h3><p>A 721-response survey in Prayagraj, 394 postgrads in Midnapore, 20 interviews in Dehradun. Useful, uneven, and none of it is about your city specifically.</p></div></div>
+    <div class="step" data-s="5"><div><h3>The rules have a number, with fine print</h3><p>The model law caps a residential deposit at two months' rent, wants written agreements and treats e-payment acknowledgement as proof. Whether it applies to you depends on your state.</p></div></div>
+    <div class="step" data-s="6"><div><h3>Price is not the only boss</h3><p>A conjoint study found privacy and facilities pulled harder than affordability. So the zine compares trade-offs instead of shouting "go cheapest".</p></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 QUAL -->
+<section class="band p c" id="qual">
+ <div class="sh" data-par=".2" style="width:360px;height:360px;background:var(--yel);left:-140px;top:60px"></div>
+ <div class="sh" data-par="-.2" style="width:260px;height:260px;background:var(--hot);right:-80px;bottom:-60px"></div>
+ <div class="wrap">
+  <div class="tag rv"><i>2</i>Section</div>
+  <h2 class="rv">Qualitative research</h2>
+  <p class="lede rv">The stories behind the numbers. Interviews, narratives and literature reviews show what renting actually feels like: who pays more, who gets more rules, and why "safe" means different things to different people.</p>
+  <div class="grid mt">
+   <div class="card rv"><h3>The safety premium</h3><p>Some women accept extra money and personal costs for a place that feels safer, or that family finds acceptable.</p><p class="note">Dehradun, 10 tenants + 10 landlords [4]. Surfaces experience; doesn't measure how common.</p></div>
+   <div class="card rv"><h3>Protection or control?</h3><p>Curfews and restrictions get sold as safety. Sometimes they are; sometimes they just limit autonomy.</p><p class="note">Dehradun narrative inquiry [4]</p></div>
+   <div class="card rv"><h3>Uneven quality</h3><p>Private off-campus housing near one university was often unregulated and poor quality, with rents higher close to campus.</p><p class="note">Prayagraj mixed methods [2]. Not a label for every PG.</p></div>
+   <div class="card rv"><h3>Budget decides distance</h3><p>Better-off students picked better locations; lower-income students tended to live farther away. Female students reported higher costs.</p><p class="note">NCR study [1]</p></div>
+   <div class="card rv"><h3>Insecurity and bias</h3><p>Rising rents, unstable housing, and discrimination linked to gender and regional identity.</p><p class="note">Delhi and Prayagraj, qualitative [5]</p></div>
+   <div class="card rv"><h3>Knowing ≠ doing</h3><p>Financial literacy is awareness, knowledge, skills, attitude and behaviour together. A term learned is not a decision managed.</p><p class="note">RBI [11], OECD/INFE [12]</p></div>
+  </div>
+  <div class="mt2 rv"><h3 style="font-size:clamp(22px,3vw,34px)">Safety is not one thing, boss</h3><p style="max-width:60ch;margin-top:10px">It moves with the route, the hour and the landlord. So no simple safe/unsafe rating; the zine asks better questions instead.</p></div>
+  <div class="orbit rv" id="orbit"><div class="core">Safety</div><div class="ringc" id="orb"></div></div>
+  <div class="mt2 rv"><h3 style="margin-bottom:16px">Literature review, in one table</h3>
+   <table class="stack"><thead><tr><th>Theme</th><th>What the literature suggests</th><th>Design implication</th></tr></thead><tbody>
+    <tr><td>Financial capability</td><td>Knowledge and financial behaviour are interconnected.</td><td>Include practical money-management guidance.</td></tr>
+    <tr><td>Independent accommodation</td><td>Housing involves financial and administrative responsibilities.</td><td>Include rental checklists and decision-making guides.</td></tr>
+    <tr><td>Accessible education</td><td>Information should fit the audience and its context.</td><td>Use concise, situation-based explanations.</td></tr>
+   </tbody></table></div>
+ </div>
+</section>
+
+<!-- 3 PRIMARY -->
+<section class="band cy c" id="primary">
+ <div class="sh" data-par=".2" style="width:300px;height:300px;background:var(--mint);right:-100px;top:40px"></div>
+ <div class="burst pop" style="--s:150px;right:6%;top:70px"><svg><use href="#bs" fill="#FFE04A" stroke="#17121F" stroke-width="2"/></svg><span>Fieldwork loading…</span></div>
+ <div class="wrap">
+  <div class="tag rv"><i>3</i>Section</div>
+  <h2 class="rv">Primary research</h2>
+  <p class="lede rv">Asking the actual people itself. The toolkit is ready; data collection is pending. So no fake percentages here. Promise.</p>
+  <div class="cc rv mt" style="background:#fff"><p class="pill" style="margin-bottom:12px">Central question</p><p class="d" style="font-size:clamp(18px,2.2vw,26px);line-height:1.3">How do college students aged 18–24 in one Indian city find, assess and settle into their first PG or shared flat, and what would help them decide with more confidence?</p></div>
+  <div class="grid mt">
+   <div class="card rv"><h3>Online questionnaire</h3><p>Map common decision points. Descriptive only.</p></div>
+   <div class="card rv"><h3>Semi-structured interviews</h3><p>Sequence, context, workarounds, real incidents. 30–45 minutes.</p></div>
+   <div class="card rv"><h3>Resource and artefact review</h3><p>Listings, guides, sample agreements. Find gaps and contradictions.</p></div>
+  </div>
+  <div class="mt2 rv"><h3 style="margin-bottom:12px">Who gets asked</h3><ul class="tick"><li><b>Segment A:</b> moved into a private PG or shared flat for the first time in the last 24 months.</li><li><b>Segment B:</b> planning that move in the next 12 months.</li><li>Varied genders, budgets, institutions and accommodation types where possible.</li><li>Recruited through student groups, campus networks and peer referrals.</li></ul></div>
+  <div class="mt2 rv"><h3 style="margin-bottom:16px">The questionnaire, 5–7 minutes flat</h3>
+   <div class="flow"><span>Consent</span><span>Eligibility</span><span>Move stage</span><span>PG or flat</span><span>Hardest 3 decisions</span><span>Task confidence 1–5</span><span>Actions before paying</span><span>Trusted sources</span><span>One surprise</span><span>Format test</span><span>Optional profile</span></div></div>
+  <div class="mt2 rv"><h3>Interviews get coded by journey stage</h3>
+   <div class="tl rv"><div><b>1</b>Search</div><div><b>2</b>Shortlist</div><div><b>3</b>Visit</div><div><b>4</b>Payment and deposit</div><div><b>5</b>Written terms</div><div><b>6</b>Move-in</div><div><b>7</b>First month</div><div><b>8</b>Help-seeking</div></div></div>
+  <div class="mt2 rv"><h3 style="margin-bottom:16px">Hypotheses to test (not findings, yet)</h3>
+   <div class="grid"><div class="card"><p>Students may compare headline rent more readily than total monthly outgoings.</p></div><div class="card"><p>First-time renters may rely on informal advice and find written conditions hard to compare.</p></div><div class="card"><p>Needs may differ before paying, on move-in day, and during a first-month issue.</p></div><div class="card"><p>A short checklist or question script may beat a long article at decision time.</p></div></div></div>
+ </div>
+</section>
+
+<!-- 4 GAP -->
+<section class="band n" id="gap">
+ <div class="wrap">
+  <div class="tag rv"><i>4</i>Section</div>
+  <h2 class="rv">Design gap</h2>
+  <p class="lede rv">Information is everywhere. Help, not so much. Listings, brokers, relatives, reels, government PDFs: lots of advice, none of it in one place, and very little that tells you what to do on the actual day.</p>
+  <div class="gapviz" id="gapviz"><div class="a">Practical info, scattered across a hundred tabs</div><div class="mid">the gap</div><div class="b">A format young adults actually open</div></div>
+  <div class="rv"><table class="stack"><thead><tr><th>Existing situation</th><th>Identified gap</th><th>Design opportunity</th></tr></thead><tbody>
+   <tr><td>Information is spread across different resources.</td><td>No single resource covers these areas in this format.</td><td>Create one integrated publication.</td></tr>
+   <tr><td>Financial content often explains concepts.</td><td>Beginners still need practical application.</td><td>Include examples and action steps.</td></tr>
+   <tr><td>Housing information is task-specific.</td><td>New renters need several pieces of information together.</td><td>Create moving-out checklists.</td></tr>
+   <tr><td>Digital content can be lengthy or fragmented.</td><td>Readers need a quick reference.</td><td>Develop a compact A5 zine.</td></tr>
+   <tr><td>Instructional resources vary in tone.</td><td>Some feel formal or intimidating.</td><td>Use approachable, humorous communication.</td></tr>
+  </tbody></table></div>
+  <div class="two mt2">
+   <div class="cc y rv"><h3 style="margin-bottom:10px">Core gap</h3><p style="font-size:19px;font-weight:500">Practical independent-living information, combined with an accessible, engaging and visually distinctive editorial format.</p></div>
+   <div class="cc pe rv"><h3 style="margin-bottom:10px">Research gap</h3><p style="font-size:19px;font-weight:500">No current, city-specific account of a first-time renter's journey from search to first month, and no test of which compact tool helps most.</p></div>
+  </div>
+  <div class="mt2 rv"><h3 style="margin-bottom:16px">What's known vs what's still unknown locally</h3><table class="stack"><thead><tr><th>Area</th><th>What sources support</th><th>Unknown locally</th></tr></thead><tbody>
+   <tr><td>Student housing</td><td>PGs and flats are part of student housing in NCR and Prayagraj [1, 2].</td><td>Current supply, prices, conditions and the first-rental journey.</td></tr>
+   <tr><td>Choice and trade-offs</td><td>Location, family resources, privacy and facilities shape choice [1, 3].</td><td>What first-time undergraduates actually trade off.</td></tr>
+   <tr><td>Safety and inclusion</td><td>Gendered costs, controls and discrimination appear in city studies [4, 5].</td><td>How common these are, for whom, and what helps.</td></tr>
+   <tr><td>Rental documentation</td><td>Model law highlights agreements, deposits, receipts and repairs [6, 7].</td><td>Which state rules apply and what terms students get.</td></tr>
+   <tr><td>Money and digital payments</td><td>National data shows why payment skills matter [8, 11, 12].</td><td>Whether students pay rent digitally and keep records.</td></tr>
+  </tbody></table></div>
+ </div>
+</section>
+
+<!-- 5 SCOPE -->
+<section class="band m c" id="scope">
+ <div class="sh" data-par=".25" style="width:380px;height:380px;background:var(--lime);right:-140px;top:-80px"></div>
+ <div class="wrap">
+  <div class="tag rv"><i>5</i>Section</div>
+  <h2 class="rv">Scope</h2>
+  <p class="lede rv">What's in, what's out. Seven areas of independent living in one zine, with first-time renting as the deep-dive. And one clear line: this is a starting point, not a replacement for a lawyer, CA or doctor.</p>
+  <div class="mt rv"><table class="stack"><thead><tr><th>Header</th><th>Area of focus</th></tr></thead><tbody>
+   <tr><td><b>01 Money</b></td><td>Budgeting, banking, UPI, rent, bills and savings</td></tr>
+   <tr><td><b>02 Housing</b></td><td>Finding accommodation, rental agreements and deposits</td></tr>
+   <tr><td><b>03 Food</b></td><td>Cooking, grocery shopping and meal planning</td></tr>
+   <tr><td><b>04 People &amp; Boundaries</b></td><td>Roommates, relationships and communication</td></tr>
+   <tr><td><b>05 Safety &amp; Health</b></td><td>Personal safety, healthcare and emergencies</td></tr>
+   <tr><td><b>06 Life Admin</b></td><td>Documents, bills and everyday administration</td></tr>
+   <tr><td><b>07 Practical Skills</b></td><td>Cleaning, laundry, plumbing and basic repairs</td></tr>
+  </tbody></table></div>
+  <div class="two mt2">
+   <div class="cc rv" style="background:#fff"><h3 style="margin-bottom:12px">In the housing deep-dive</h3><ul class="tick"><li>Students 18–24 moving into a private PG or shared flat for the first time</li><li>One city, varied institutions and rental types</li><li>Search, comparison, total cost, written terms and records</li><li>Property checks, rules, services and first-month settling-in</li></ul></div>
+   <div class="cc rv" style="background:var(--k);color:var(--cream)"><h3 style="margin-bottom:12px">Out of scope</h3><ul class="tick"><li>Campus hostels, family homes, home ownership</li><li>Working professionals as the main fieldwork group</li><li>Claims that a small sample speaks for all Indian students</li><li>Legal, financial, medical or safety advice needing expert review</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 TARGET -->
+<section class="band pe c" id="audience">
+ <div class="sh" data-par="-.2" style="width:340px;height:340px;background:var(--pink);left:-140px;bottom:-60px"></div>
+ <div class="wrap">
+  <div class="tag rv"><i>6</i>Section</div>
+  <h2 class="rv">Target audience</h2>
+  <p class="lede rv">18 to 25. First time away from home's kitchen, home's Wi-Fi password and home's "beta, did you eat?"</p>
+  <div class="age rv" id="age"><div class="trk"></div><div class="fill"></div>
+   <span class="tk" style="left:0">15</span><span class="tk" style="left:20%">18</span><span class="tk" style="left:66.7%">25</span><span class="tk" style="left:100%">30</span></div>
+  <p class="rv" style="font-weight:700">Young Indian adults moving out for college or a job. Fieldwork narrows to 18–24 first-time PG and shared-flat renters.</p>
+  <div class="grid mt">
+   <div class="cc rv" style="background:var(--yel)"><h3>College students</h3><p>Moving into hostels, PGs or rented flats.</p></div>
+   <div class="cc rv" style="background:var(--cyan)"><h3>Young professionals</h3><p>Relocating to a new city for the first job.</p></div>
+   <div class="cc rv" style="background:var(--lime)"><h3>New household managers</h3><p>Running a home for the first time.</p></div>
+   <div class="cc rv" style="background:var(--tang)"><h3>First-time earners</h3><p>Salary aaya, now what.</p></div>
+  </div>
+  <div class="mt2 rv"><h3 style="margin-bottom:14px">What they're like</h3><div class="chips"><span>Digitally active, used to quick info</span><span>Prefer straight, practical talk</span><span>Limited household experience</span><span>Respond to relatable examples</span><span>Love a good visual</span></div></div>
+ </div>
+</section>
+
+<!-- 7 PROBLEM -->
+<section class="dk" id="problem">
+ <div class="pin" id="pin"><div class="stick band" style="padding-block:40px">
+  <div class="wrap">
+   <div class="tag" style="background:var(--yel);color:var(--k)"><i style="background:var(--k);color:var(--yel)">7</i>Section</div>
+   <h2 style="margin-bottom:28px">Problem statement</h2>
+   <p class="words" id="words">Young Indian adults aged 18–25 moving towards independent living face unfamiliar responsibilities: money, accommodation, food, safety, relationships and household upkeep. The information exists, but it is fragmented, hard to navigate and disconnected from the everyday situations they actually face.</p>
+  </div></div></div>
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="cc rv" style="background:var(--yel)"><p class="pill" style="margin-bottom:12px">How might we</p><p class="d" style="font-size:clamp(20px,2.6vw,32px);line-height:1.25">make learning essential independent-living skills more accessible, engaging and relatable for young Indian adults through an editorial zine?</p></div>
+  <div class="grid mt"><div class="cc rv" style="background:var(--pink)"><b>Information</b><p>Practical knowledge across seven areas of adulting.</p></div><div class="cc rv" style="background:var(--cyan)"><b>Visual communication</b><p>Colourful, expressive editorial design.</p></div><div class="cc rv" style="background:var(--mint)"><b>Format</b><p>Compact A5 zine.</p></div><div class="cc rv" style="background:var(--tang)"><b>Audience</b><p>Young Indian adults, 18–25.</p></div></div>
+ </div></div>
+</section>
+
+<!-- 8 AIM -->
+<section class="band t c" id="aim">
+ <div class="sh" data-par=".2" style="width:420px;height:420px;background:var(--yel);right:-180px;bottom:-140px"></div>
+ <div class="wrap">
+  <div class="tag rv"><i>8</i>Section</div>
+  <h2 class="rv">Project aim</h2>
+  <p class="d rv" style="font-size:clamp(22px,3vw,36px);line-height:1.2;margin-top:24px;max-width:28ch">Do the needful, but make it easy: a practical, visually engaging publication that helps young Indian adults handle independent living.</p>
+  <div class="grid mt">
+   <div class="card rv"><span class="pill">Objective 1</span><p style="margin-top:12px">Identify common challenges young adults face living independently.</p></div>
+   <div class="card rv"><span class="pill">Objective 2</span><p style="margin-top:12px">Research the essential life skills everyday living needs.</p></div>
+   <div class="card rv"><span class="pill">Objective 3</span><p style="margin-top:12px">Simplify complex or unfamiliar information into actionable guidance.</p></div>
+   <div class="card rv"><span class="pill">Objective 4</span><p style="margin-top:12px">Develop a visual and editorial language suited to the audience.</p></div>
+   <div class="card rv"><span class="pill">Objective 5</span><p style="margin-top:12px">Create a compact publication readers can carry and revisit.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 INSIGHTS -->
+<section class="band n" id="insights">
+ <div class="wrap">
+  <div class="tag rv"><i>9</i>Section</div>
+  <h2 class="rv">Key user insights</h2>
+  <p class="lede rv">Four needs from the research, each with a design response. These are what the fieldwork will validate, so treat them as strong hunches, not gospel.</p>
+  <div class="grid mt" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))">
+   <div class="cc rv" style="background:var(--yel)"><p class="d" style="font-size:clamp(20px,2.3vw,28px);line-height:1.2">"I know what to do. How to do, that is the question."</p><p style="margin-top:14px">They know budgeting, cooking and renting matter, but lack the steps.</p><p class="pill">Step-by-step instructions, real examples</p></div>
+   <div class="cc rv" style="background:var(--cyan)"><p class="d" style="font-size:clamp(20px,2.3vw,28px);line-height:1.2">"Tell me when I need it, not before."</p><p style="margin-top:14px">Nobody reads a manual cover to cover. They look things up in the moment.</p><p class="pill">Short sections, chapter markers, checklists</p></div>
+   <div class="cc rv" style="background:var(--pink)"><p class="d" style="font-size:clamp(20px,2.3vw,28px);line-height:1.2">"Please don't make it sound like a government circular."</p><p style="margin-top:14px">Formal, technical language makes new topics feel scarier than they are.</p><p class="pill">Conversational writing, relatable scenarios</p></div>
+   <div class="cc rv" style="background:var(--lime)"><p class="d" style="font-size:clamp(20px,2.3vw,28px);line-height:1.2">"Make it about here, not some foreign apartment."</p><p style="margin-top:14px">PGs, UPI, deposits, dabbas: advice has to fit Indian everyday life.</p><p class="pill">Indian examples and terminology</p></div>
+  </div>
+  <div class="mt2 rv"><h3 style="margin-bottom:16px">How the research moved the design</h3><table class="stack"><thead><tr><th>Research insight</th><th>Design decision</th></tr></thead><tbody>
+   <tr><td>Information is fragmented</td><td>Seven organised chapters in one publication</td></tr>
+   <tr><td>Readers need quick guidance</td><td>Compact A5 format, concise text, checklists</td></tr>
+   <tr><td>Content can feel intimidating</td><td>Conversational, slightly sarcastic writing</td></tr>
+   <tr><td>Audience is visually engaged</td><td>Colourful, photography-led editorial design</td></tr>
+   <tr><td>Indian context matters</td><td>Local examples and everyday Indian scenarios</td></tr>
+  </tbody></table></div>
+ </div>
+</section>
+
+<!-- 10 IDEATION -->
+<section class="band l c" id="ideation">
+ <div class="sh" data-par=".2" style="width:300px;height:300px;background:var(--mint);left:-120px;top:20%"></div>
+ <div class="burst pop" style="--s:130px;right:5%;top:60px"><svg><use href="#bs" fill="#FF5C9E" stroke="#17121F" stroke-width="2"/></svg><span>3 ideas, 1 winner</span></div>
+ <div class="wrap">
+  <div class="tag rv"><i>10</i>Section</div>
+  <h2 class="rv">Ideation</h2>
+  <p class="lede rv">Three ideas walked into a zine. One was too serious, one was too chaotic, one was too posh. So we took the best of two.</p>
+  <div class="grid mt">
+   <div class="card rv"><h3>The Survival Handbook</h3><p>Adulting as survival: bold type, warning signs, numbered steps, strong contrast.</p><p><b>Good:</b> clear and functional.<br><b>Meh:</b> too instructional, low on youth culture.</p></div>
+   <div class="card rv" style="background:var(--yel)"><h3>Scrapbook / Digital Collage</h3><p>Everyday life: candid photos, cut-outs, doodles, stickers, handwritten notes, layering.</p><p><b>Good:</b> super relatable, energetic.<br><b>Meh:</b> can get cluttered fast.</p></div>
+   <div class="card rv" style="background:var(--cyan)"><h3>Pop Editorial</h3><p>A contemporary indie magazine: oversized headlines, colour blocking, asymmetric grids.</p><p><b>Good:</b> strong identity and structure.<br><b>Meh:</b> can turn formal without the fun.</p></div>
+  </div>
+  <div class="mt2 rv"><table class="stack"><thead><tr><th>Criteria</th><th>Survival Handbook</th><th>Digital Collage</th><th>Pop Editorial</th></tr></thead><tbody id="cmp"></tbody></table></div>
+  <div class="mt2 rv" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;font:800 clamp(16px,2vw,22px) Unbounded,sans-serif">
+   <span class="cc" style="background:var(--yel)">Collage energy</span><span>+</span><span class="cc" style="background:var(--cyan)">Editorial structure</span><span>=</span><span class="cc" style="background:var(--hot);color:#fff">Colourful mixed-media editorial zine</span></div>
+  <div class="two mt2">
+   <div class="rv"><h3 style="margin-bottom:12px">Moodboard, five elements</h3><table class="stack"><thead><tr><th>Element</th><th>Direction</th></tr></thead><tbody><tr><td>Photography</td><td>Candid lifestyle, food, shopping, college life</td></tr><tr><td>Typography</td><td>Bold expressive lettering, handwriting, clean sans</td></tr><tr><td>Graphics</td><td>Stars, flowers, scribbles, arrows, stickers</td></tr><tr><td>Composition</td><td>Asymmetry, overlaps, colour blocking</td></tr></tbody></table></div>
+   <div class="rv"><h3 style="margin-bottom:12px">How it got here</h3><div class="flow"><span>Conventional manual</span><span>Survival handbook</span><span>Scrapbook and collage</span><span>Experimental editorial</span><span>Final mixed-media direction</span></div>
+   <p style="margin-top:18px">The subject stayed the same. The medium changed from a thick manual to an A5 zine: easier to carry, more freedom in layouts, more approachable for the audience.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 DELIVERABLE -->
+<section class="band p c" id="deliverable">
+ <div class="sh" data-par="-.2" style="width:400px;height:400px;background:var(--hot);right:-160px;top:-100px"></div>
+ <div class="wrap">
+  <div class="tag rv"><i>11</i>Section</div>
+  <h2 class="rv">Project deliverable</h2>
+  <p class="lede rv">One zine. Pocket-size. Full value. Adulting Unfiltered is an A5, saddle-stitched independent-living zine you can carry, flip and come back to whenever life throws a new form at you.</p>
+  <div class="mt rv"><ul class="tick" style="font-size:18px"><li>One zine. Pocket-size. Full value. Adulting Unfiltered is a saddle stitched independent living zine you can carry, flip and come back to whenever life throws a new form at you.</li><li>Cover, introduction, contents, chapter openers, info spreads, back cover</li><li>Checklists, cost comparisons, question scripts, record-keeping prompts</li><li>A distinctive editorial identity: colour, type, photography, graphics</li><li>Not a "be a perfect adult" book. A starting point, plus reassurance that figuring it out is part of growing up</li></ul></div>
+  <div class="mt2 rv"><h3 style="margin-bottom:16px">Prototype feedback, turned into fixes</h3><table class="stack"><thead><tr><th>Feedback area</th><th>Design improvement</th></tr></thead><tbody>
+   <tr><td>Colour consistency</td><td>A controlled colour system across chapters</td></tr>
+   <tr><td>Typography</td><td>Stronger hierarchy and more readable body text</td></tr>
+   <tr><td>Layout</td><td>A consistent editorial grid</td></tr>
+   <tr><td>Visual elements</td><td>Balance photography, doodles and graphics</td></tr>
+   <tr><td>Content</td><td>Short, actionable sections</td></tr>
+   <tr><td>Accessibility</td><td>Compact, portable, easy-to-navigate format</td></tr>
+  </tbody></table></div>
+ </div>
+</section>
+
+<!-- 12 CONTENT HEADERS -->
+<section class="band n" id="content">
+ <div class="wrap">
+  <div class="tag rv"><i>12</i>Section</div>
+  <h2 class="rv">Content headers</h2>
+  <p class="lede rv">Seven aspects to cover, zero lectures. Swipe through.</p>
+  <div class="chs mt" id="chs" tabindex="0" aria-label="Chapters"></div>
+  <div class="ctl"><button id="prev" aria-label="Previous chapter">←</button><button id="next" aria-label="Next chapter">→</button></div>
+
+  <div class="mt2 rv"><h3 style="margin-bottom:14px">Opening pages</h3><div class="chips"><span>Cover: Adulting Unfiltered</span><span>What is adulting?</span><span>Why this zine?</span><span>Who is it for?</span><span>How to use it</span><span>Contents</span></div></div>
+ </div>
+</section>
+
+<!-- 13 TONE -->
+<section class="band y c" id="tone">
+ <div class="sh" data-par=".2" style="width:360px;height:360px;background:var(--tang);left:-150px;top:-60px"></div>
+ <div class="burst pop" style="--s:140px;right:5%;top:80px"><svg><use href="#bs" fill="#38C6F4" stroke="#17121F" stroke-width="2"/></svg><span>Kindly adjust? No.</span></div>
+ <div class="wrap">
+  <div class="tag rv"><i>13</i>Section</div>
+  <h2 class="rv">Copywriting tone and language</h2>
+  <p class="lede rv">Talk like the friend who moved out last year, not like a circular from the principal's office. Indian English, a little sarcasm, a lot of clarity. The joke sits around the situation; it never blurs a payment, safety or legal instruction.</p>
+  <div class="mt rv"><h3 style="margin-bottom:12px">House rules for the writing</h3><ul class="tick"><li>Conversational, humorous, informative: in that order of vibe, reverse order of priority.</li><li>Indian everyday words: PG, deposit, dabba, kirana, maintenance, broker uncle.</li><li>No blame. Nobody "made a mistake"; they just weren't told.</li><li>Every practical claim is traceable. Legal and money lines get checked locally.</li><li>Short lines. One idea per sentence. Checklists over paragraphs.</li></ul></div>
+  <div class="mt2 rv"><h3 style="margin-bottom:16px">Say this, not that</h3>
+   <div class="vs"><div class="hd no">Textbook version</div><div class="hd">Our version</div>
+    <div class="no">Ensure all security deposit terms are documented.</div><div class="ok">Deposit kitna? Refund kab? Get it in writing itself.</div>
+    <div class="no">Tenants should compute the total cost of occupancy.</div><div class="ok">Rent is not the full story only. Add electricity, food, Wi-Fi, laundry, then decide.</div>
+    <div class="no">Exercise caution with UPI collect requests.</div><div class="ok">Entering your PIN sends money out. Receiving money never needs your PIN. Full stop.</div>
+    <div class="no">Retain proof of all rental transactions.</div><div class="ok">Paid? Screenshot. Receipt. Save. Repeat.</div>
+    <div class="no">Clarify maintenance responsibilities with the landlord.</div><div class="ok">Tap leaking at 11 pm. Who fixes it? Ask before you move in, not during the flood.</div>
+   </div></div>
+  <div class="mt2 rv"><h3 style="margin-bottom:14px">Word bank</h3><div class="chips"><span>do the needful</span><span>prepone</span><span>timepass</span><span>full and final</span><span>what to do</span><span>one minute, wait</span><span>…itself</span><span>…only</span><span>na?</span><span>scene kya hai</span><span>jugaad, but legal</span></div></div>
+ </div>
+</section>
+
+<!-- 14 SPECS -->
+<section class="band cy c" id="specs">
+ <div class="sh" data-par="-.2" style="width:340px;height:340px;background:var(--yel);right:-130px;bottom:-80px"></div>
+ <div class="wrap">
+  <div class="tag rv"><i>14</i>Section</div>
+  <h2 class="rv">Final design specifications</h2>
+  <p class="lede rv">The boring bits, done properly. Because a beautiful zine with text in the binding is just an expensive napkin.</p>
+  <div class="mt rv"><table class="stack"><thead><tr><th>Parameter</th><th>Specification</th></tr></thead><tbody>
+    <tr><td>Publication</td><td>Editorial zine</td></tr><tr><td>Orientation</td><td>Portrait</td></tr><tr><td>Layout</td><td>Single pages and double-page spreads</td></tr><tr><td>Binding</td><td>Saddle stitch</td></tr><tr><td>Print</td><td>CMYK, full colour</td></tr><tr><td>Images</td><td>300 DPI</td></tr><tr><td>Bleed</td><td>3 mm</td></tr><tr><td>Paper</td><td>Matte or uncoated, GSM set after print proof</td></tr><tr><td>Visual style</td><td>Colourful, experimental editorial</td></tr><tr><td>Imagery</td><td>Lifestyle photography, cut-outs, graphic overlays</td></tr><tr><td>Audience</td><td>Young Indian adults, 18–25</td></tr><tr><td>Language</td><td>English: conversational, humorous, informative</td></tr>
+   </tbody></table></div>
+  <div class="grid mt2">
+   <div class="card rv"><h3>Layout rules</h3><ul class="tick"><li>Consistent margins and safe areas</li><li>Clear heading vs body hierarchy</li><li>Consistent chapter markers</li><li>Nothing important near the binding</li></ul></div>
+   <div class="card rv"><h3>Graphic elements</h3><ul class="tick"><li>Doodles, scribbles, stars, arrows</li><li>Photographic cut-outs, layering</li><li>Colour-blocked backgrounds</li><li>Stickers and decorative type</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- 15 BIB -->
+<section class="band n" id="bib">
+ <div class="wrap">
+  <div class="tag rv"><i>15</i>Section</div>
+  <h2 class="rv">Bibliography</h2>
+  <p class="lede rv">Sources, fully legit. Bracketed numbers in the charts point here. Accessed 30 November 2026; links to be rechecked before final print.</p>
+  <ol class="bib mt" id="biblist"></ol>
+ </div>
+</section>
+
+<footer>
+ <p class="d">Figuring it out is part of growing up.</p>
+ <p style="margin-top:18px;font-weight:500">Adulting Unfiltered. A slightly sarcastic guide to becoming a functioning adult.</p>
+ <p><a class="btn" href="#hero" style="display:inline-flex;align-items:center;margin-top:14px;text-decoration:none;background:var(--yel);color:var(--k);border-color:var(--yel)">Back to top</a></p>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// starburst polygon
+let pts=[];for(let i=0;i<28;i++){const r=i%2?40:50,a=Math.PI*i/14;pts.push((50+r*Math.cos(a)).toFixed(1)+','+(50+r*Math.sin(a)).toFixed(1))}
+$('#bpoly').setAttribute('points',pts.join(' '));
+// hero letters
+const split=(el,d)=>{el.innerHTML=[...el.textContent].map((c,i)=>`<span style="animation-delay:${d+i*.05}s">${c}</span>`).join('')};
+const h1a=$('#h1a'),h1b=$('#h1b');split(h1a,.1);split(h1b,.5);h1a.style.cssText=h1b.style.cssText='opacity:1;transform:none;animation:none';
+// marquee
+const ph=['Kindly adjust','Do the needful','Rent is not the full cost only','Prepone the planning','Paid? Keep the receipt','PIN means money goes out','Read the terms itself','Figuring it out is normal'];
+const mq=ph.map(p=>`<span>${p}</span><em>✦</em>`).join('');$('#marq').innerHTML=mq+mq;
+// nav
+const secs=[['quant','Quantitative'],['qual','Qualitative'],['primary','Primary research'],['gap','Design gap'],['scope','Scope'],['audience','Target audience'],['problem','Problem'],['aim','Aim'],['insights','Insights'],['ideation','Ideation'],['deliverable','Deliverable'],['content','Content headers'],['tone','Tone'],['specs','Specs'],['bib','Bibliography']];
+const nav=$('#nav');nav.innerHTML=secs.map(([id,l],i)=>`<a href="#${id}" data-id="${id}">${i+1}. ${l}</a>`).join('');
+// orbit
+const sd=['Journey to campus','Street lighting','Entry and visitor rules','Privacy','Maintenance','Harassment risk','Landlord control'];
+$('#orb').innerHTML=sd.map((t,i)=>{const a=2*Math.PI*i/sd.length-Math.PI/2;return `<div class="chip"><span><em>${t}</em></span></div>`}).join('');
+const placeOrbit=()=>{const o=$('#orbit');if(innerWidth<=860){$$('#orb .chip').forEach(c=>{const s=c.firstChild;s.style.left=s.style.top=''});return}const R=o.clientWidth*0.39;$$('#orb .chip').forEach((c,i)=>{const a=2*Math.PI*i/sd.length-Math.PI/2;c.firstChild.style.left=(Math.cos(a)*R).toFixed(0)+'px';c.firstChild.style.top=(Math.sin(a)*R).toFixed(0)+'px'})};
+const roO=new ResizeObserver(placeOrbit);roO.observe($('#orbit'));
+// months
+$('#months').innerHTML=Array.from({length:12},(_,i)=>`<b class="${i<2?'hi':''}" style="transition-delay:${i*.06}s">M${i+1}</b>`).join('');
+// comparison
+const cmp=[['Information clarity',3,2,3],['Audience engagement',2,3,3],['Flexibility',2,3,3],['Practical usability',3,2,3]];
+const dots=n=>`<span class="dots" aria-label="${['','Low','Medium','High'][n]}">${[1,2,3].map(k=>`<i class="${k<=n?'f':''}" style="transition-delay:${k*.12}s"></i>`).join('')}</span> ${['','Low','Medium','High'][n]}`;
+$('#cmp').innerHTML=cmp.map(r=>`<tr><td>${r[0]}</td><td>${dots(r[1])}</td><td>${dots(r[2])}</td><td>${dots(r[3])}</td></tr>`).join('')+`<tr><td>Visual personality</td><td>Functional</td><td>Playful</td><td>Expressive</td></tr>`;
+// chapters
+const ch=[['Money','var(--yel)','Budgeting, UPI, banking, rent, bills, savings, subscriptions and emergency funds.','Salary aaya. Salary gaya. Where?'],['Housing','var(--pink)','Hostel vs PG vs flat, finding a place, rental agreements, deposits and talking to landlords.','The room looked bigger in the photo.'],['Food','var(--tang)','Basic cooking, grocery shopping, meal planning, food storage and kitchen hygiene.','Maggi is not a meal plan.'],['People & Boundaries','var(--peri)','Roommates, communication, relationships, consent and setting boundaries.','Whose turn for dishes? Discuss.'],['Safety & Health','var(--mint)','Personal safety, basic healthcare, emergencies, hygiene and digital safety.','Know your nearest clinic before 2 am.'],['Life Admin','var(--cyan)','Important documents, bills, subscriptions, paperwork and everyday responsibilities.','Where is the photocopy of the photocopy?'],['Practical Skills','var(--lime)','Plumbing basics, minor repairs, cleaning, laundry and household maintenance.','The tap will drip. Be ready.']];
+$('#chs').innerHTML=ch.map((c,i)=>`<article class="ch" style="background:${c[1]}"><span class="no">0${i+1}</span><h3>${c[0].replace('&','&amp;')}</h3><p style="font-weight:700">${c[3]}</p><p style="margin-top:auto">${c[2]}</p></article>`).join('');
+const chs=$('#chs'),stepW=()=>chs.firstElementChild.getBoundingClientRect().width+18;
+$('#prev').onclick=()=>chs.scrollBy({left:-stepW(),behavior:'smooth'});
+$('#next').onclick=()=>chs.scrollBy({left:stepW(),behavior:'smooth'});
+chs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('#next').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('#prev').click()}});
+// bibliography
+const bib=[['Padhan, S. (2023). Urban housing for migrant students in India: Field-based evidence from the National Capital Region. Indian Journal of Human Development, 17(1), 165–178.','https://doi.org/10.1177/09737030231175283'],['Tiwari, A. (2023; online first 2022). An exploration of off-campus private student housing in Prayagraj, India. International Journal of Housing Markets and Analysis, 16(4), 756–775.','https://doi.org/10.1108/IJHMA-01-2022-0016'],['Ghosh, R., & Gupta, S. (2026; online 8 October 2025). Privacy not affordability: Studentification and students’ housing choice in an Indian district capital. Journal of Housing and the Built Environment, 41, 255–271.','https://doi.org/10.1007/s10901-025-10228-8'],['Tiwari, D., & Roy, U. K. (2025, August 4). The safety premium: Gendered costs and control in student housing in Dehradun. Urban Matters.','https://doi.org/10.24834/urbanmatters.2025.08.4'],['Tiwari, A. (2026; online 5 March 2025). Student tenants towards rental housing justice: A study of two Indian cities, Delhi and Prayagraj (Allahabad). Housing Studies, 41(3), 491–504.','https://doi.org/10.1080/02673037.2025.2474170'],['Ministry of Housing and Urban Affairs, Government of India. (2021). Model Tenancy Act, 2021.','https://www.mohua.gov.in/upload/uploadfiles/files/Model-Tenancy-Act-English-02_06_2021.pdf'],['Ministry of Housing and Urban Affairs, Government of India. (2025, August 4). Implementation and enforcement of the Model Tenancy Act, 2021 (Rajya Sabha Unstarred Question No. 1745).','https://sansad.in/getFile/annex/268/AU1745_kD48i9.pdf?source=pqars'],['Ministry of Statistics and Programme Implementation, Government of India. (2025). NSS Report No. 593: Comprehensive Modular Survey: Telecom, 2025.','https://mospi.gov.in/sites/default/files/publication_reports/CMST_report_m.pdf'],['National Payments Corporation of India. (n.d.). UPI frequently asked questions.','https://www.npci.org.in/what-we-do/upi/faqs'],['National Payments Corporation of India. (n.d.). Fraud awareness.','https://www.npci.org.in/fraud-awareness'],['Jangili, R., Marisetty, S. S. C., & Mood, Y. B. (2023, June 23). Financial literacy in India: Insights from a field survey. Reserve Bank of India Bulletin.','https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=21865'],['Organisation for Economic Co-operation and Development. (2022). OECD/INFE toolkit for measuring financial literacy and financial inclusion 2022. OECD Publishing.','https://doi.org/10.1787/cbc4114f-en'],['Reserve Bank of India. (2020). National Strategy for Financial Education 2020–2025.','']];
+$('#biblist').innerHTML=bib.map(b=>`<li><div>${b[0].replace(/&/g,'&amp;')}${b[1]?`<br><a href="${b[1]}">${b[1].replace(/&/g,'&amp;')}</a>`:''}</div></li>`).join('');
+// counters
+const fmt=(v,d)=>d?v.toFixed(d):Math.round(v).toLocaleString('en-IN');
+const runCnt=el=>{if(el._r)return;el._r=1;const to=+el.dataset.to,d=+(el.dataset.dec||0);if(reduce){el.textContent=fmt(to,d);return}const t0=performance.now(),D=1500;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3;el.textContent=fmt(to*e,d);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.cnt').forEach(runCnt);io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv,.pop,.tl,.age,.sw,.a5').forEach(el=>io.observe(el));
+// scrolly steps
+const panels=$$('.panel'),steps=$$('.step');
+const setP=n=>{panels.forEach(p=>p.classList.toggle('on',+p.dataset.p===n));steps.forEach(s=>s.classList.toggle('on',+s.dataset.s===n));const p=panels[n];p.querySelectorAll('.cnt').forEach(c=>{c._r=0;runCnt(c)});p.querySelectorAll('.arc').forEach(a=>a.style.strokeDashoffset=100-a.dataset.v);panels.forEach((q,i)=>{if(i!==n)q.querySelectorAll('.arc').forEach(a=>a.style.strokeDashoffset=100)})};
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setP(+e.target.dataset.s)}),{rootMargin:innerWidth<=860?'-76% 0px -20% 0px':'-45% 0px -45% 0px'});
+steps.forEach(s=>sio.observe(s));setP(0);
+// problem words
+const wEl=$('#words'),keys=['unfamiliar','money,','accommodation,','fragmented,','disconnected'];
+wEl.innerHTML=wEl.textContent.split(' ').map(w=>`<span class="${keys.includes(w)?'key':''}">${w}</span> `).join('');
+const words=$$('#words span');
+// scroll loop
+const pars=$$('[data-par]'),prog=$('#prog'),links=$$('#nav a'),pin=$('#pin'),gv=$('#gapviz');
+let tick=false;
+const onScroll=()=>{tick=false;const sy=scrollY,vh=innerHeight,H=document.documentElement.scrollHeight-vh;
+ prog.style.transform=`scaleX(${H>0?sy/H:0})`;
+ if(!reduce)pars.forEach(el=>{const r=el.parentElement.getBoundingClientRect();el.style.transform=`translateY(${((r.top+r.height/2-vh/2)*+el.dataset.par).toFixed(1)}px)`});
+ const pr=pin.getBoundingClientRect(),k=Math.max(0,Math.min(1,(-pr.top+vh*.3)/(pr.height-vh*.6)));
+ const lit=Math.round(k*words.length);words.forEach((w,i)=>w.classList.toggle('lit',reduce||i<lit));
+ const gr=gv.getBoundingClientRect(),g=Math.max(0,Math.min(1,1-(gr.top-vh*.2)/(vh*.6)));
+ if(innerWidth>860&&!reduce){gv.children[0].style.transform=`translateX(${(-g*30).toFixed(1)}px)`;gv.children[2].style.transform=`translateX(${(g*30).toFixed(1)}px)`}
+ let cur='';for(const [id] of secs){const el=document.getElementById(id);if(el.getBoundingClientRect().top<vh*.4)cur=id}
+ links.forEach(a=>{const on=a.dataset.id===cur;if(on&&!a.classList.contains('on'))nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:reduce?'auto':'smooth'});a.classList.toggle('on',on)});
+};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+}
+</script>
+</body>
+</html>
